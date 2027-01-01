@@ -23,35 +23,7 @@ $(function () {
         $("html, body").animate({ scrollTop: 0 }, 380);
     });
 
-    /* 2. Sayaç Animasyonu */
-    const counters = document.querySelectorAll(".counter-value[data-target]");
-    if (counters.length > 0 && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    const el = entry.target;
-                    const target = parseInt(el.dataset.target, 10) || 0;
-                    const suffix = el.dataset.suffix || "";
-                    const duration = 1000;
-                    const start = performance.now();
-
-                    function step(now) {
-                        const p = Math.min((now - start) / duration, 1);
-                        const eased = 1 - Math.pow(1 - p, 3);
-                        el.textContent = Math.floor(eased * target).toLocaleString("tr-TR") + suffix;
-                        if (p < 1) requestAnimationFrame(step);
-                    }
-                    requestAnimationFrame(step);
-                    observer.unobserve(el);
-                });
-            },
-            { threshold: 0.3 }
-        );
-        counters.forEach((c) => observer.observe(c));
-    }
-
-    /* 3. Galeri Filtre & Lightbox */
+    /* 2. Galeri Filtre & Lightbox */
     $(".gallery-filter-btn").on("click", function () {
         const filter = $(this).data("filter");
         $(".gallery-filter-btn").removeClass("active");
@@ -74,7 +46,7 @@ $(function () {
         $("#lightboxTitle").text(title);
     });
 
-    /* 4. DataTables.Net Haftalık Ders Programı */
+    /* 3. DataTables.Net Haftalık Ders Programı */
     const $scheduleTable = $("#scheduleTable");
     if ($scheduleTable.length && $.fn.DataTable) {
         const table = $scheduleTable.DataTable({
@@ -110,7 +82,7 @@ $(function () {
         });
     }
 
-    /* 5. BMI & Günlük Kalori Hesaplayıcı */
+    /* 4. BMI & Günlük Kalori Hesaplayıcı */
     $("#bmiForm").on("submit", function (e) {
         e.preventDefault();
         const heightCm = parseFloat($("#bmiHeight").val());
@@ -156,7 +128,7 @@ $(function () {
         $("#bmiResult").removeClass("d-none");
     });
 
-    /* 6. Üyelik Fiyat Geçişi & Canlı Özet */
+    /* 5. Üyelik Fiyat Geçişi & Canlı Özet */
     let currentBilling = "aylik";
     const planPrices = {
         temel: { name: "Temel", aylik: 1250, yillik: 940 },
@@ -216,7 +188,7 @@ $(function () {
     $("#memberPlan, #memberPeriod").on("change", updateSummary);
     if ($("#memberPlan").length) updateSummary();
 
-    /* 7. Üyelik Başvuru Formu Doğrulama */
+    /* 6. Üyelik Başvuru Formu Doğrulama */
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const phoneRegex = /^(0?5\d{9})$/;
 
@@ -269,7 +241,7 @@ $(function () {
         updateSummary();
     });
 
-    /* 8. SummerNote Zengin Metin Editörü & İletişim Formu */
+    /* 7. SummerNote Zengin Metin Editörü & İletişim Formu */
     const $editor = $("#contactEditor");
     if ($editor.length && $.fn.summernote) {
         $editor.summernote({
@@ -365,7 +337,7 @@ $(function () {
         showToast("Notlar temizlendi.", "info");
     });
 
-    /* 9. Yardımcılar */
+    /* 8. Yardımcılar */
     function escapeHtml(s) {
         return String(s)
             .replace(/&/g, "&amp;")
