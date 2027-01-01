@@ -5,14 +5,14 @@
 
 :root {
     /* Marcellus yalnizca 400 agirlik tasir; display fontlarda font-weight bu yuzden 400 kullanilir. */
-    --z-concrete: #241c14;
-    --z-concrete-dark: #2e251b;
-    --z-paper: #faf6ec;
-    --z-slate: #1f1a13;
-    --z-slate-soft: #37312a;
+    --z-concrete: #ece4d4;
+    --z-concrete-dark: #ded2ba;
+    --z-paper: #fbf9f3;
+    --z-slate: #2c2822;
+    --z-slate-soft: #3d382e;
     --z-ink: #2a251c;
-    --z-muted: #b7ab95;
-    --z-subtle: #948b78;
+    --z-muted: #71685a;
+    --z-subtle: #96907f;
     --z-border: #d9cdb4;
     --z-border-dark: rgba(255, 255, 255, 0.14);
     --z-brick: #96422c;
@@ -20,8 +20,6 @@
     --z-brick-soft: rgba(150, 66, 44, 0.1);
     --z-bronze: #7d6132;
     --z-bronze-soft: rgba(125, 97, 50, 0.35);
-    --z-brick-light: #d98c6a;
-    --z-marble: #f3ecdd;
     --z-green: #5f6f4a;
     --z-radius: 10px;
     --z-radius-sm: 8px;
@@ -42,10 +40,7 @@ body {
     margin: 0;
     font-family: var(--z-font-body);
     background-color: var(--z-concrete);
-    background-image:
-        radial-gradient(1100px 550px at 15% -5%, rgba(150, 66, 44, 0.16), transparent 60%),
-        radial-gradient(950px 500px at 90% 105%, rgba(125, 97, 50, 0.14), transparent 60%);
-    color: var(--z-marble);
+    color: var(--z-ink);
     line-height: 1.75;
     overflow-x: hidden;
     counter-reset: zsec;
@@ -56,7 +51,7 @@ body {
 h1, h2, h3, h4, h5, h6,
 .font-display {
     font-family: var(--z-font-display);
-    color: var(--z-marble);
+    color: var(--z-ink);
     letter-spacing: 0.03em;
     font-weight: 400;
 }
@@ -93,7 +88,7 @@ mark.z-mark {
 blockquote.z-quote {
     margin: 0;
     padding: 1.15rem 1.35rem;
-    background: var(--z-paper);
+    background: var(--z-concrete);
     border-left: 4px solid var(--z-brick);
     font-style: italic;
     color: var(--z-ink);
@@ -138,7 +133,7 @@ a:hover {
 
 .section-title::before {
     content: counter(zsec, upper-roman) " — ";
-    color: #c9ab6d;
+    color: var(--z-bronze);
     font-size: 0.72em;
     letter-spacing: 0.14em;
 }
@@ -169,7 +164,7 @@ a:hover {
 }
 
 .z-roman-year {
-    color: #c9ab6d;
+    color: var(--z-bronze);
     font-size: 0.82em;
     letter-spacing: 0.06em;
     margin-left: 0.4em;
@@ -177,8 +172,6 @@ a:hover {
 
 .band-slate {
     background-color: var(--z-slate);
-    border-top: 1px solid var(--z-bronze-soft);
-    border-bottom: 1px solid var(--z-bronze-soft);
     color: #f0eee9;
 }
 
@@ -200,8 +193,8 @@ a:hover {
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: var(--z-brick-light);
-    border-bottom: 2px solid var(--z-brick-light);
+    color: var(--z-brick);
+    border-bottom: 2px solid var(--z-brick);
     padding-bottom: 2px;
     margin-bottom: 0.85rem;
 }
@@ -212,42 +205,12 @@ a:hover {
 }
 
 .text-brick {
-    color: var(--z-brick-light) !important;
+    color: var(--z-brick) !important;
 }
 
 .text-muted-z {
     color: var(--z-muted) !important;
 }
-
-/* Koyu zemindeki açık mermer yüzeyler: yazı koyu tona döner */
-.z-card, .photo-card, .plan-card, .z-form-box, .hero-info-panel, .z-accordion {
-    color: var(--z-ink);
-}
-
-.z-card :is(h1, h2, h3, h4, h5, h6),
-.photo-card :is(h1, h2, h3, h4, h5, h6),
-.plan-card :is(h1, h2, h3, h4, h5, h6),
-.z-form-box :is(h1, h2, h3, h4, h5, h6),
-.hero-info-panel :is(h1, h2, h3, h4, h5, h6) {
-    color: var(--z-ink);
-}
-
-.z-card .text-muted-z,
-.photo-card .text-muted-z,
-.plan-card .text-muted-z,
-.z-form-box .text-muted-z,
-.hero-info-panel .text-muted-z {
-    color: #71685a !important;
-}
-
-.z-card .text-brick,
-.photo-card .text-brick,
-.plan-card .text-brick,
-.z-form-box .text-brick,
-.hero-info-panel .text-brick {
-    color: var(--z-brick) !important;
-}
-
 
 /* ==========================================================================
    Üst Menü (Keskin, Endüstriyel Navbar)
@@ -386,7 +349,7 @@ a:hover {
     position: relative;
     padding: 7rem 0 5.5rem;
     background:
-        linear-gradient(90deg, rgba(31, 26, 19, 0.86) 0%, rgba(31, 26, 19, 0.70) 56%, rgba(31, 26, 19, 0.50) 100%),
+        linear-gradient(90deg, rgba(38, 38, 35, 0.84) 0%, rgba(38, 38, 35, 0.68) 56%, rgba(38, 38, 35, 0.48) 100%),
         url('../images/hero-gym.jpg') center/cover no-repeat;
     color: #f7f6f2;
     border-bottom: 1px solid var(--z-border);
@@ -457,7 +420,7 @@ a:hover {
     background: var(--z-slate);
     color: #f7f6f2;
     padding: 3.4rem 0 2.75rem;
-    border-bottom: 1px solid var(--z-bronze-soft);
+    border-bottom: 1px solid var(--z-border);
 }
 
 .page-header-z h1 {
@@ -582,7 +545,7 @@ a:hover {
 
 /* Zaman Çizelgesi */
 .z-timeline {
-    border-left: 2px solid #a98548;
+    border-left: 2px solid var(--z-brick);
     padding-left: 1.5rem;
 }
 
@@ -610,7 +573,7 @@ a:hover {
    Multimedya (Video iframe, Harita iframe, Audio)
    ========================================================================== */
 .frame-box {
-    border: 2px solid #a98548;
+    border: 2px solid var(--z-slate);
     border-radius: var(--z-radius-sm);
     border-top-left-radius: 7rem;
     border-top-right-radius: 7rem;
