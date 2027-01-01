@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ders Programı &amp; Hesaplayıcı | Zone Spor Salonu Silivri</title>
+    <meta name="description" content="Zone haftalık grup ders programı, kategori filtreleme ve günlük kalori / BMI hesaplayıcı.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ders Programı &amp; Hesaplayıcı | Zone Spor Salonu Silivri">
+    <meta property="og:description" content="Zone haftalık grup ders programı, kategori filtreleme ve günlük kalori / BMI hesaplayıcı.">
+    <meta property="og:image" content="assets/images/hero-gym.jpg">
+    <meta property="og:locale" content="tr_TR">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Marcellus&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top z-navbar">
+        <div class="container">
+            <a class="navbar-brand z-brand" href="index.html">
+                <span class="z-brand-mark"><i class="fa-solid fa-dumbbell"></i></span>
+                <span>ZONE</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="programlar.html">Ders Programı</a></li>
+                    <li class="nav-item"><a class="nav-link" href="uyelik.html">Üyelik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-z-primary btn-sm px-3 py-2" href="uyelik.html#basvuruFormu">Kayıt Ol</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header-z">
+        <div class="container">
+            <ul class="breadcrumb-z">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li>/</li>
+                <li>Ders Programı</li>
+            </ul>
+            <h1>Haftalık Grup Dersleri</h1>
+            <p class="mb-0" style="max-width:650px;">
+                Dersler en fazla 14 kişiyle açılır. Aşağıdaki tablodan güne, eğitmene veya ders türüne göre arama ve filtreleme yapabilirsin.
+            </p>
+        </div>
+    </header>
+
+    <section class="section-space">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <h2 class="h3 text-uppercase mb-0">Güncel Takvim</h2>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="z-filter-btn schedule-filter-btn active" data-category="all">Tümü</button>
+                    <button type="button" class="z-filter-btn schedule-filter-btn" data-category="Güç">Güç</button>
+                    <button type="button" class="z-filter-btn schedule-filter-btn" data-category="Kardiyo">Kardiyo</button>
+                    <button type="button" class="z-filter-btn schedule-filter-btn" data-category="Esneklik">Esneklik</button>
+                    <button type="button" class="z-filter-btn schedule-filter-btn" data-category="Dövüş">Dövüş</button>
+                </div>
+            </div>
+
+            <div class="table-shell">
+                <div class="table-responsive">
+                    <table id="scheduleTable" class="table table-striped table-hover align-middle nowrap" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Gün</th>
+                                <th>Ders</th>
+                                <th>Tür</th>
+                                <th>Saat</th>
+                                <th>Süre</th>
+                                <th>Eğitmen</th>
+                                <th>Seviye</th>
+                                <th>Alan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1 - Pazartesi</td><td><strong>Temel Powerlifting</strong></td><td><span class="cat-tag cat-guc">Güç</span></td><td>07:30</td><td>60 dk</td><td>Serkan Karahan</td><td>Orta</td><td>Salon A</td></tr>
+                            <tr><td>1 - Pazartesi</td><td><strong>Sabah Vinyasa Yoga</strong></td><td><span class="cat-tag cat-esneklik">Esneklik</span></td><td>09:00</td><td>50 dk</td><td>Derya Aydın</td><td>Herkese Uygun</td><td>Stüdyo 2</td></tr>
+                            <tr><td>1 - Pazartesi</td><td><strong>HIIT Kondisyon</strong></td><td><span class="cat-tag cat-kardiyo">Kardiyo</span></td><td>18:30</td><td>45 dk</td><td>Oğuzhan Yıldız</td><td>Orta / İleri</td><td>Kardiyo Alanı</td></tr>
+                            <tr><td>2 - Salı</td><td><strong>Reformer Pilates</strong></td><td><span class="cat-tag cat-esneklik">Esneklik</span></td><td>10:00</td><td>50 dk</td><td>Derya Aydın</td><td>Başlangıç</td><td>Stüdyo 2</td></tr>
+                            <tr><td>2 - Salı</td><td><strong>Teknik Boks</strong></td><td><span class="cat-tag cat-dovus">Dövüş</span></td><td>19:00</td><td>60 dk</td><td>Oğuzhan Yıldız</td><td>Orta</td><td>Ring Odası</td></tr>
+                            <tr><td>2 - Salı</td><td><strong>Üst Vücut Kuvvet</strong></td><td><span class="cat-tag cat-guc">Güç</span></td><td>20:15</td><td>60 dk</td><td>Serkan Karahan</td><td>İleri</td><td>Salon A</td></tr>
+                            <tr><td>3 - Çarşamba</td><td><strong>Spinning Tempo</strong></td><td><span class="cat-tag cat-kardiyo">Kardiyo</span></td><td>08:00</td><td>45 dk</td><td>Oğuzhan Yıldız</td><td>Herkese Uygun</td><td>Bisiklet Odası</td></tr>
+                            <tr><td>3 - Çarşamba</td><td><strong>Core &amp; Mobilite</strong></td><td><span class="cat-tag cat-esneklik">Esneklik</span></td><td>17:30</td><td>45 dk</td><td>Derya Aydın</td><td>Herkese Uygun</td><td>Stüdyo 1</td></tr>
+                            <tr><td>3 - Çarşamba</td><td><strong>CrossFit WOD</strong></td><td><span class="cat-tag cat-guc">Güç</span></td><td>19:30</td><td>60 dk</td><td>Serkan Karahan</td><td>İleri</td><td>Fonksiyonel</td></tr>
+                            <tr><td>4 - Perşembe</td><td><strong>Kickboks Kondisyon</strong></td><td><span class="cat-tag cat-dovus">Dövüş</span></td><td>18:00</td><td>55 dk</td><td>Oğuzhan Yıldız</td><td>Orta</td><td>Ring Odası</td></tr>
+                            <tr><td>4 - Perşembe</td><td><strong>Yin Yoga &amp; Nefes</strong></td><td><span class="cat-tag cat-esneklik">Esneklik</span></td><td>20:00</td><td>60 dk</td><td>Derya Aydın</td><td>Başlangıç</td><td>Stüdyo 2</td></tr>
+                            <tr><td>5 - Cuma</td><td><strong>Bacak &amp; Kalça Güç</strong></td><td><span class="cat-tag cat-guc">Güç</span></td><td>18:30</td><td>60 dk</td><td>Serkan Karahan</td><td>Orta</td><td>Salon A</td></tr>
+                            <tr><td>5 - Cuma</td><td><strong>Tabata Sprint</strong></td><td><span class="cat-tag cat-kardiyo">Kardiyo</span></td><td>19:45</td><td>40 dk</td><td>Oğuzhan Yıldız</td><td>İleri</td><td>Bisiklet Odası</td></tr>
+                            <tr><td>6 - Cumartesi</td><td><strong>Mat Pilates</strong></td><td><span class="cat-tag cat-esneklik">Esneklik</span></td><td>10:30</td><td>50 dk</td><td>Derya Aydın</td><td>Herkese Uygun</td><td>Stüdyo 2</td></tr>
+                            <tr><td>6 - Cumartesi</td><td><strong>Boks Lapa Çalışması</strong></td><td><span class="cat-tag cat-dovus">Dövüş</span></td><td>13:00</td><td>60 dk</td><td>Oğuzhan Yıldız</td><td>İleri</td><td>Ring Odası</td></tr>
+                            <tr><td>7 - Pazar</td><td><strong>Hafif Kardiyo &amp; Esneme</strong></td><td><span class="cat-tag cat-kardiyo">Kardiyo</span></td><td>11:00</td><td>50 dk</td><td>Derya Aydın</td><td>Başlangıç</td><td>Stüdyo 1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-space">
+        <div class="container">
+            <h2 class="section-title mb-4">Kısa Özet</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-3">
+                    <div class="z-card">
+                        <h3 class="h5 text-uppercase">Powerlifting</h3>
+                        <p class="small mb-0">Temel üç harekette doğru form ve kademeli ağırlık artışı.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="z-card">
+                        <h3 class="h5 text-uppercase">Spinning</h3>
+                        <p class="small mb-0">Tempo değişiklikleriyle 45 dakikalık verimli dayanıklılık seansı.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="z-card">
+                        <h3 class="h5 text-uppercase">Teknik Boks</h3>
+                        <p class="small mb-0">Gard, adım ve lapa kombinasyonları ile kondisyon çalışması.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="z-card">
+                        <h3 class="h5 text-uppercase">Reformer Pilates</h3>
+                        <p class="small mb-0">Denge, core gücü ve bel-sırt mobilitesi için kontrollü seans.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI & Günlük Kalori Hesaplayıcı -->
+    <section class="section-space" id="bmiHesapla">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5">
+                    <h2 class="section-title">BMI ve Günlük Kalori İhtiyacı</h2>
+                    <p>
+                        Kilonu ve aktivite düzeyini girerek tahmini günlük enerji ihtiyacını hesaplayabilirsin.
+                        Sonuçlar genel fikir verir; kesin yağ-kas oranı için salondaki <strong>InBody</strong> cihazından faydalanabilirsin.
+                    </p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="z-form-box">
+                        <form id="bmiForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="bmiHeight" class="form-label">Boy (cm)</label>
+                                    <input type="number" class="form-control" id="bmiHeight" placeholder="175" min="100" max="250" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="bmiWeight" class="form-label">Kilo (kg)</label>
+                                    <input type="number" class="form-control" id="bmiWeight" placeholder="72" min="30" max="250" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="bmiAge" class="form-label">Yaş</label>
+                                    <input type="number" class="form-control" id="bmiAge" placeholder="22" min="12" max="95" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="bmiGender" class="form-label">Cinsiyet</label>
+                                    <select class="form-select" id="bmiGender">
+                                        <option value="erkek">Erkek</option>
+                                        <option value="kadin">Kadın</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="bmiActivity" class="form-label">Haftalık Hareket</label>
+                                    <select class="form-select" id="bmiActivity">
+                                        <option value="1.2">Çoğunlukla masa başı</option>
+                                        <option value="1.375">Haftada 1-3 gün spor</option>
+                                        <option value="1.55" selected>Haftada 3-5 gün spor</option>
+                                        <option value="1.725">Haftada 6-7 gün yoğun</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <div id="bmiFeedback" class="alert alert-danger py-2 small d-none mb-2"></div>
+                                    <button type="submit" class="btn btn-z-primary w-100">Hesapla</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div id="bmiResult" class="bmi-box mt-4 d-none">
+                            <small class="text-uppercase" style="color:#c8ccd0;">Vücut Kitle İndeksi</small>
+                            <div class="bmi-num my-2" id="bmiScore">22.5</div>
+                            <span id="bmiCategory" class="badge bg-success mb-2">Normal</span>
+                            <p id="bmiAdvice" class="small mb-2" style="color:#d2d6da;"></p>
+                            <div class="pt-2 border-top border-secondary">
+                                <small style="color:#c8ccd0;">Tahmini Günlük İhtiyaç:</small>
+                                <div class="h5 fw-bold mb-0" style="color:#e37b68;" id="bmiCalories">2.450 kcal / gün</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="z-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img class="z-laurel" src="assets/images/laurel.svg" alt="" aria-hidden="true">
+                    <a class="z-brand mb-2" href="index.html">
+                        <span class="z-brand-mark"><i class="fa-solid fa-dumbbell"></i></span>
+                        <span>ZONE</span>
+                    </a>
+                    <p class="small mb-0">Piri Mehmet Paşa Mah. Atatürk Cad. No: 74, Silivri / İstanbul</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Menü</h5>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                        <li><a href="programlar.html">Ders Programı</a></li>
+                        <li><a href="uyelik.html">Üyelik</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5>Saatler</h5>
+                    <ul>
+                        <li class="d-flex justify-content-between"><span>Hafta İçi</span><strong class="text-white">06:30 – 23:00</strong></li>
+                        <li class="d-flex justify-content-between"><span>Cumartesi</span><strong class="text-white">08:00 – 21:30</strong></li>
+                        <li class="d-flex justify-content-between"><span>Pazar</span><strong class="text-white">09:00 – 20:00</strong></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>İletişim</h5>
+                    <ul>
+                        <li><i class="fa-solid fa-phone me-2" style="color:#e37b68;"></i>0 (212) 727 40 90</li>
+                        <li><i class="fa-solid fa-envelope me-2" style="color:#e37b68;"></i>iletisim@zonesilivri.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="z-footer-bottom d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; 2027 Zone Spor Salonu — Silivri.</span>
+                <span>Tüm hakları saklıdır.</span>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" type="button" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.3/js/responsive.bootstrap5.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

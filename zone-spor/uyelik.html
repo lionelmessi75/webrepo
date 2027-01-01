@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üyelik Paketleri | Zone Spor Salonu Silivri</title>
+    <meta name="description" content="Zone Spor Salonu aylık ve yıllık üyelik ücretleri, online ön kayıt formu ve sıkça sorulan sorular.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Üyelik Paketleri | Zone Spor Salonu Silivri">
+    <meta property="og:description" content="Zone Spor Salonu aylık ve yıllık üyelik ücretleri, online ön kayıt formu ve sıkça sorulan sorular.">
+    <meta property="og:image" content="assets/images/hero-gym.jpg">
+    <meta property="og:locale" content="tr_TR">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Marcellus&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top z-navbar">
+        <div class="container">
+            <a class="navbar-brand z-brand" href="index.html">
+                <span class="z-brand-mark"><i class="fa-solid fa-dumbbell"></i></span>
+                <span>ZONE</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programlar.html">Ders Programı</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="uyelik.html">Üyelik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-z-primary btn-sm px-3 py-2" href="#basvuruFormu">Kayıt Ol</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header-z">
+        <div class="container">
+            <ul class="breadcrumb-z">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li>/</li>
+                <li>Üyelik</li>
+            </ul>
+            <h1>Üyelik Paketleri</h1>
+            <p class="mb-0" style="max-width:650px;">
+                Fiyatlar açık ve nettir. İstersen aylık devam et, istersen yıllık kayıtta <strong>%25 avantaj</strong> yakala.
+            </p>
+        </div>
+    </header>
+
+    <section class="section-space">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="billing-switch" role="group" aria-label="Ödeme dönemi">
+                    <button type="button" class="billing-btn active" data-billing="aylik">Aylık</button>
+                    <button type="button" class="billing-btn" data-billing="yillik">Yıllık (%25 İndirim)</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="plan-card">
+                        <h3 class="h4 text-uppercase mb-1">Temel</h3>
+                        <p class="small mb-3">Kendi programıyla salonda çalışmak isteyenlere.</p>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <span class="plan-price price-amount" data-aylik="1250" data-yillik="940">1.250</span>
+                            <span class="text-muted-z fw-bold">₺ / ay</span>
+                        </div>
+                        <small class="text-muted-z price-note">Aylık ödeme, taahhüt yok</small>
+                        <ul class="plan-list">
+                            <li>Serbest ağırlık ve makineler</li>
+                            <li>Kardiyo katı sınırsız kullanım</li>
+                            <li>Duş, dolap ve havalandırma</li>
+                            <li>İlk gün InBody ölçümü</li>
+                            <li class="off">Grup dersleri</li>
+                            <li class="off">Kuru sauna</li>
+                            <li class="off">Birebir eğitmen (PT)</li>
+                        </ul>
+                        <button type="button" class="btn btn-z-outline w-100 select-plan-btn" data-plan="temel">Temel Paketi Seç</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="plan-card popular">
+                        <h3 class="h4 text-uppercase mb-1">Standart Plus</h3>
+                        <p class="small mb-3">Grup dersleri ve sauna dahil tam salon erişimi.</p>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <span class="plan-price price-amount" data-aylik="1850" data-yillik="1390">1.850</span>
+                            <span class="text-muted-z fw-bold">₺ / ay</span>
+                        </div>
+                        <small class="text-muted-z price-note">Aylık ödeme, taahhüt yok</small>
+                        <ul class="plan-list">
+                            <li>Tüm salon alanlarına sınırsız giriş</li>
+                            <li>Haftalık 38 grup dersine katılım</li>
+                            <li>Kuru sauna kullanımı</li>
+                            <li>Aylık InBody ölçümü ve takip</li>
+                            <li>Yılda 1 ay üyelik dondurma</li>
+                            <li>Ayda 2 arkadaş giriş hakkı</li>
+                            <li class="off">Haftalık birebir PT</li>
+                        </ul>
+                        <button type="button" class="btn btn-z-primary w-100 select-plan-btn" data-plan="plus">Standart Plus Seç</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="plan-card">
+                        <h3 class="h4 text-uppercase mb-1">Özel Koçluk</h3>
+                        <p class="small mb-3">Birebir antrenör takibi ve düzenli program revizyonu.</p>
+                        <div class="d-flex align-items-baseline gap-1 mb-1">
+                            <span class="plan-price price-amount" data-aylik="3100" data-yillik="2325">3.100</span>
+                            <span class="text-muted-z fw-bold">₺ / ay</span>
+                        </div>
+                        <small class="text-muted-z price-note">Aylık ödeme, taahhüt yok</small>
+                        <ul class="plan-list">
+                            <li>Standart Plus içindeki her şey</li>
+                            <li>Ayda <strong>4 birebir PT seansı</strong></li>
+                            <li>Beslenme ve makro düzenlemesi</li>
+                            <li>Kişisel dolap ve havlu desteği</li>
+                            <li>Ayda 4 arkadaş giriş hakkı</li>
+                            <li>Öncelikli ders rezervasyonu</li>
+                            <li>Ücretsiz açık otopark alanı</li>
+                        </ul>
+                        <button type="button" class="btn btn-z-outline w-100 select-plan-btn" data-plan="kocluk">Özel Koçluk Seç</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ön Kayıt Formu -->
+    <section class="section-space" id="basvuruFormu">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Online Başvuru Formu</h2>
+                    <p class="mb-4">Bilgilerini bırak, salon danışmanımız aynı gün içinde arayıp başlangıç tarihini netleştirsin. Ödeme salonda yapılır.</p>
+                    <div class="z-form-box">
+                        <form id="membershipForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="memberName" class="form-label">Ad Soyad *</label>
+                                    <input type="text" class="form-control" id="memberName" placeholder="Örn. Burak Şahin" required>
+                                    <div class="invalid-feedback">Ad ve soyad en az 3 karakter olmalıdır.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberEmail" class="form-label">E-posta *</label>
+                                    <input type="email" class="form-control" id="memberEmail" placeholder="ad@ornek.com" required>
+                                    <div class="invalid-feedback">Geçerli bir e-posta adresi giriniz.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberPhone" class="form-label">Cep Telefonu *</label>
+                                    <input type="tel" class="form-control" id="memberPhone" placeholder="05321234567" required>
+                                    <div class="invalid-feedback">Başında 0 veya 5 olan 10-11 haneli numara giriniz.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberBirth" class="form-label">Doğum Tarihi *</label>
+                                    <input type="date" class="form-control" id="memberBirth" required>
+                                    <div class="invalid-feedback">Kayıt için yaşınız 16 ile 90 arasında olmalıdır.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberPlan" class="form-label">Paket *</label>
+                                    <select class="form-select" id="memberPlan" required>
+                                        <option value="">Paket seçiniz...</option>
+                                        <option value="temel">Temel</option>
+                                        <option value="plus" selected>Standart Plus</option>
+                                        <option value="kocluk">Özel Koçluk</option>
+                                    </select>
+                                    <div class="invalid-feedback">Lütfen bir paket seçiniz.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberPeriod" class="form-label">Ödeme Dönemi</label>
+                                    <select class="form-select" id="memberPeriod">
+                                        <option value="aylik">Aylık</option>
+                                        <option value="yillik">Yıllık (%25 İndirim)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberPassword" class="form-label">Üye Giriş Şifresi *</label>
+                                    <input type="password" class="form-control" id="memberPassword" placeholder="En az 8 karakter" required>
+                                    <div class="invalid-feedback">Şifre en az 8 karakter olmalıdır.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="memberPasswordConfirm" class="form-label">Şifre Tekrar *</label>
+                                    <input type="password" class="form-control" id="memberPasswordConfirm" placeholder="Şifreyi tekrar yazın" required>
+                                    <div class="invalid-feedback">Şifreler eşleşmiyor.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="memberGoal" class="form-label">Kısa Not (İsteğe bağlı)</label>
+                                    <textarea class="form-control" id="memberGoal" rows="3" placeholder="Daha önce spor yaptın mı, özel bir hedefin var mı?"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="memberKvkk" required>
+                                        <label class="form-check-label small" for="memberKvkk">
+                                            Bilgilerimin ön kayıt ve iletişim amacıyla kullanılmasını onaylıyorum. *
+                                        </label>
+                                        <div class="invalid-feedback">Devam etmek için onay kutusunu işaretlemelisiniz.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn btn-z-primary w-100 py-3">Ön Başvuruyu Gönder</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="z-card h-auto sticky-lg-top" style="top: 84px;">
+                        <h3 class="h5 text-uppercase mb-3">Seçim Özeti</h3>
+                        <div class="d-flex justify-content-between py-2 border-bottom small">
+                            <span class="text-muted-z">Paket:</span>
+                            <strong id="summaryPlanName">Standart Plus</strong>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 border-bottom small">
+                            <span class="text-muted-z">Dönem:</span>
+                            <strong id="summaryPeriod">Aylık</strong>
+                        </div>
+                        <div class="pt-3">
+                            <small class="text-muted-z d-block">Tahmini Tutar</small>
+                            <div class="h4 text-brick fw-bold mb-0" id="summaryPrice">1.850 ₺ / ay</div>
+                        </div>
+                        <hr class="z-rule my-3">
+                        <ul class="list-unstyled small text-muted-z mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-brick me-2"></i>Kayıt sırasında kart bilgisi alınmaz.</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-brick me-2"></i>Öğrencilere %15 indirim uygulanır.</li>
+                            <li><i class="fa-solid fa-check text-brick me-2"></i>İlk gün ölçümü ücretsizdir.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SSS -->
+    <section class="section-space">
+        <div class="container">
+            <h2 class="section-title mb-4">Sık Sorulan Sorular</h2>
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="accordion z-accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Tatil veya sınav döneminde üyeliğimi dondurabilir miyim?
+                                </button>
+                            </h3>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small">
+                                    Evet. Standart Plus ve Özel Koçluk üyeliklerinde yılda en az 1 ay dondurma hakkın bulunur. Sağlık raporu ile yapılan dondurmalar bu süreye dahil edilmez.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Öğrenci indirimi var mı?
+                                </button>
+                            </h3>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small">
+                                    Evet, geçerli öğrenci belgesi getiren tüm lise ve üniversite öğrencilerine aylık paketlerde <strong>%15 indirim</strong> uygulanır.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    16-17 yaşındayım, kayıt olabilir miyim?
+                                </button>
+                            </h3>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small">
+                                    Veli izni ve başlangıçta eğitmenimizin kısa teknik değerlendirmesiyle 16 yaşından itibaren üyelik açılabiliyor.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Başarı Modalı -->
+    <div class="modal fade" id="membershipSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-success"><i class="fa-solid fa-circle-check me-2"></i>Başvuru Alındı</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalMemberSummary" class="mb-0"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-z-primary btn-sm" data-bs-dismiss="modal">Tamam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="z-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img class="z-laurel" src="assets/images/laurel.svg" alt="" aria-hidden="true">
+                    <a class="z-brand mb-2" href="index.html">
+                        <span class="z-brand-mark"><i class="fa-solid fa-dumbbell"></i></span>
+                        <span>ZONE</span>
+                    </a>
+                    <p class="small mb-0">Piri Mehmet Paşa Mah. Atatürk Cad. No: 74, Silivri / İstanbul</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Menü</h5>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                        <li><a href="programlar.html">Ders Programı</a></li>
+                        <li><a href="uyelik.html">Üyelik</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5>Saatler</h5>
+                    <ul>
+                        <li class="d-flex justify-content-between"><span>Hafta İçi</span><strong class="text-white">06:30 – 23:00</strong></li>
+                        <li class="d-flex justify-content-between"><span>Cumartesi</span><strong class="text-white">08:00 – 21:30</strong></li>
+                        <li class="d-flex justify-content-between"><span>Pazar</span><strong class="text-white">09:00 – 20:00</strong></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>İletişim</h5>
+                    <ul>
+                        <li><i class="fa-solid fa-phone me-2" style="color:#e37b68;"></i>0 (212) 727 40 90</li>
+                        <li><i class="fa-solid fa-envelope me-2" style="color:#e37b68;"></i>iletisim@zonesilivri.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="z-footer-bottom d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; 2027 Zone Spor Salonu — Silivri.</span>
+                <span>Tüm hakları saklıdır.</span>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" type="button" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
