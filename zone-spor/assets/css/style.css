@@ -43,7 +43,6 @@ body {
     color: var(--z-ink);
     line-height: 1.75;
     overflow-x: hidden;
-    counter-reset: zsec;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -120,40 +119,14 @@ a:hover {
 /* Bölüm Yardımcıları */
 .section-space {
     padding: 6rem 0;
-    counter-increment: zsec;
 }
 
 
 
-/* Antik Roma: bölüm başlıkları, motto ve süslemeler */
+/* Bölüm başlıkları ve süslemeler */
 .section-title {
     border-bottom: 1px solid var(--z-bronze-soft);
     padding-bottom: 0.35em;
-}
-
-.section-title::before {
-    content: counter(zsec, upper-roman) " — ";
-    color: var(--z-bronze);
-    font-size: 0.72em;
-    letter-spacing: 0.14em;
-}
-
-.z-motto {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin-top: 2.2rem;
-    color: #d9c69b;
-    font-family: var(--z-font-display);
-    font-size: 0.95rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-}
-
-.z-motto img {
-    width: 66px;
-    height: auto;
-    flex: none;
 }
 
 .z-laurel {
@@ -163,12 +136,6 @@ a:hover {
     margin-bottom: 0.5rem;
 }
 
-.z-roman-year {
-    color: var(--z-bronze);
-    font-size: 0.82em;
-    letter-spacing: 0.06em;
-    margin-left: 0.4em;
-}
 
 .band-slate {
     background-color: var(--z-slate);
@@ -482,8 +449,6 @@ a:hover {
     background: var(--z-paper);
     border: 1px solid var(--z-border);
     border-radius: var(--z-radius-sm);
-    border-top-left-radius: 7rem;
-    border-top-right-radius: 7rem;
     overflow: hidden;
     height: 100%;
     transition: var(--z-transition);
@@ -505,11 +470,6 @@ a:hover {
     height: 100%;
     object-fit: cover;
     filter: saturate(0.92);
-    transition: transform 0.45s ease;
-}
-
-.photo-card:hover .photo-wrap img {
-    transform: scale(1.04);
 }
 
 
@@ -575,8 +535,6 @@ a:hover {
 .frame-box {
     border: 2px solid var(--z-slate);
     border-radius: var(--z-radius-sm);
-    border-top-left-radius: 7rem;
-    border-top-right-radius: 7rem;
     overflow: hidden;
     background: #111;
 }
